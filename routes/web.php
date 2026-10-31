@@ -7,15 +7,19 @@ use App\Http\Controllers\PresenceController;
 use App\Http\Controllers\LogbookController;
 use App\Http\Controllers\RecruitmentController;
 use App\Http\Controllers\InternController;
+use App\Http\Controllers\LandingController;
 
 // 1. Public Routes
-Route::get('/', function () {
-    return redirect()->route('login');
-});
+Route::get('/', [LandingController::class, 'index'])->name('landing');
 
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->name('login.post');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+// Backwards-compatible aliases
+Route::redirect('/loginpanel', '/login');
+Route::redirect('/rekrut', '/daftar-magang');
+Route::redirect('/registrasi', '/daftar-magang');
 
 // Public Recruitment Form
 Route::get('/daftar-magang', [RecruitmentController::class, 'create'])->name('recruitments.create');
