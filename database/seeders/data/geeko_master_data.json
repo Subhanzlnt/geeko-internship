@@ -1,0 +1,691 @@
+{
+    "jenis_job": [
+        {
+            "id_jenis": "1",
+            "name_jenis": "Sperpart",
+            "status": null
+        },
+        {
+            "id_jenis": "2",
+            "name_jenis": "Hardware",
+            "status": null
+        },
+        {
+            "id_jenis": "3",
+            "name_jenis": "Software",
+            "status": null
+        },
+        {
+            "id_jenis": "4",
+            "name_jenis": "Asisten Admin",
+            "status": null
+        },
+        {
+            "id_jenis": "5",
+            "name_jenis": "Asisten Teknisi",
+            "status": null
+        },
+        {
+            "id_jenis": "6",
+            "name_jenis": "Piket",
+            "status": null
+        },
+        {
+            "id_jenis": "7",
+            "name_jenis": "Jaringan",
+            "status": null
+        },
+        {
+            "id_jenis": "8",
+            "name_jenis": "Pengenalan",
+            "status": null
+        },
+        {
+            "id_jenis": "9",
+            "name_jenis": "Diagnosa",
+            "status": null
+        },
+        {
+            "id_jenis": "10",
+            "name_jenis": "Geeko",
+            "status": null
+        },
+        {
+            "id_jenis": "11",
+            "name_jenis": "Daily Test",
+            "status": null
+        },
+        {
+            "id_jenis": "12",
+            "name_jenis": "Weekly Test",
+            "status": null
+        },
+        {
+            "id_jenis": "13",
+            "name_jenis": "Tugas Akhir (TA)",
+            "status": null
+        },
+        {
+            "id_jenis": "14",
+            "name_jenis": "Tugas Harian",
+            "status": null
+        }
+    ],
+    "job": [
+        {
+            "job_id": "1",
+            "job_name": "Install Windows 7 Includ Std",
+            "job_point": "1000",
+            "jenis_id": "3"
+        },
+        {
+            "job_id": "4",
+            "job_name": "Install Apps Std Windows",
+            "job_point": "500",
+            "jenis_id": "3"
+        },
+        {
+            "job_id": "5",
+            "job_name": "Analisa Kerusakan Komponen Laptop Std",
+            "job_point": "500",
+            "jenis_id": "9"
+        },
+        {
+            "job_id": "7",
+            "job_name": "Replace Keyboard",
+            "job_point": "1000",
+            "jenis_id": "1"
+        },
+        {
+            "job_id": "8",
+            "job_name": "Piket Kebersihan",
+            "job_point": "200",
+            "jenis_id": "6"
+        },
+        {
+            "job_id": "9",
+            "job_name": "Kirim Paket",
+            "job_point": "300",
+            "jenis_id": "4"
+        },
+        {
+            "job_id": "10",
+            "job_name": "Cleaning & Replace Pasta Laptop Std",
+            "job_point": "500",
+            "jenis_id": "1"
+        },
+        {
+            "job_id": "11",
+            "job_name": "Digital Marketing",
+            "job_point": "1000",
+            "jenis_id": "7"
+        },
+        {
+            "job_id": "12",
+            "job_name": "Kebersihan Area Luas",
+            "job_point": "500",
+            "jenis_id": "6"
+        },
+        {
+            "job_id": "13",
+            "job_name": "Pengenalan Magang",
+            "job_point": "1",
+            "jenis_id": "8"
+        },
+        {
+            "job_id": "14",
+            "job_name": "Instalasi Kabel Lan",
+            "job_point": "1000",
+            "jenis_id": "7"
+        },
+        {
+            "job_id": "15",
+            "job_name": "Cleaning & Replace Pasta Komputer Std",
+            "job_point": "500",
+            "jenis_id": "1"
+        },
+        {
+            "job_id": "16",
+            "job_name": "Kirim Paket",
+            "job_point": "300",
+            "jenis_id": "5"
+        },
+        {
+            "job_id": "17",
+            "job_name": "Piket Galon",
+            "job_point": "200",
+            "jenis_id": "6"
+        },
+        {
+            "job_id": "18",
+            "job_name": "Analisa Kerusakan Komponen Komputer Std",
+            "job_point": "500",
+            "jenis_id": "9"
+        },
+        {
+            "job_id": "19",
+            "job_name": "Install Windows 8 Includ Std",
+            "job_point": "1000",
+            "jenis_id": "3"
+        },
+        {
+            "job_id": "20",
+            "job_name": "Install Windows 8.1 Includ Std",
+            "job_point": "1000",
+            "jenis_id": "3"
+        },
+        {
+            "job_id": "21",
+            "job_name": "Install Windows 10 Includ Std",
+            "job_point": "1000",
+            "jenis_id": "3"
+        },
+        {
+            "job_id": "22",
+            "job_name": "Install Windows 11 Includ Std",
+            "job_point": "1000",
+            "jenis_id": "3"
+        },
+        {
+            "job_id": "23",
+            "job_name": "Install Linux OS Includ Std",
+            "job_point": "1000",
+            "jenis_id": "3"
+        },
+        {
+            "job_id": "24",
+            "job_name": "Install MacOs X Includ Std",
+            "job_point": "2000",
+            "jenis_id": "3"
+        },
+        {
+            "job_id": "25",
+            "job_name": "Install Windows XP Includ Std",
+            "job_point": "1000",
+            "jenis_id": "3"
+        },
+        {
+            "job_id": "26",
+            "job_name": "Install Apps Grafik Windows",
+            "job_point": "1000",
+            "jenis_id": "3"
+        },
+        {
+            "job_id": "27",
+            "job_name": "Install Apps Grafik OSX",
+            "job_point": "2000",
+            "jenis_id": "3"
+        },
+        {
+            "job_id": "28",
+            "job_name": "Analisa Kerusakan Komponen Laptop Gaming",
+            "job_point": "1000",
+            "jenis_id": "9"
+        },
+        {
+            "job_id": "29",
+            "job_name": "Analisa Kerusakan Komponen Komputer Gaming",
+            "job_point": "1000",
+            "jenis_id": "9"
+        },
+        {
+            "job_id": "30",
+            "job_name": "Analisa Kerusakan Macbook",
+            "job_point": "1500",
+            "jenis_id": "9"
+        },
+        {
+            "job_id": "31",
+            "job_name": "Opname Sperpart",
+            "job_point": "200",
+            "jenis_id": "4"
+        },
+        {
+            "job_id": "32",
+            "job_name": "Mencari Komponen Motherboard",
+            "job_point": "300",
+            "jenis_id": "5"
+        },
+        {
+            "job_id": "33",
+            "job_name": "Cleaning & Replace Pasta Laptop Gaming",
+            "job_point": "700",
+            "jenis_id": "1"
+        },
+        {
+            "job_id": "34",
+            "job_name": "Cleaning & Replace Pasta Komputer Gaming",
+            "job_point": "700",
+            "jenis_id": "1"
+        },
+        {
+            "job_id": "35",
+            "job_name": "Replace Ssd\/Hdd",
+            "job_point": "500",
+            "jenis_id": "1"
+        },
+        {
+            "job_id": "36",
+            "job_name": "Replace Ram",
+            "job_point": "500",
+            "jenis_id": "1"
+        },
+        {
+            "job_id": "37",
+            "job_name": "Paket Komplit Replace (Ssd,Ram,Keyboard,Caddy)",
+            "job_point": "1500",
+            "jenis_id": "1"
+        },
+        {
+            "job_id": "38",
+            "job_name": "Assembling Laptop",
+            "job_point": "500",
+            "jenis_id": "5"
+        },
+        {
+            "job_id": "39",
+            "job_name": "Dissembling Laptop",
+            "job_point": "500",
+            "jenis_id": "5"
+        },
+        {
+            "job_id": "40",
+            "job_name": "Install Driver Laptop\/Pc",
+            "job_point": "600",
+            "jenis_id": "3"
+        },
+        {
+            "job_id": "41",
+            "job_name": "Piket Buang Sampah",
+            "job_point": "200",
+            "jenis_id": "6"
+        },
+        {
+            "job_id": "42",
+            "job_name": "Replace Timah Reball Chipset",
+            "job_point": "2000",
+            "jenis_id": "2"
+        },
+        {
+            "job_id": "43",
+            "job_name": "Rehot Chipset IC Motherboard",
+            "job_point": "3000",
+            "jenis_id": "2"
+        },
+        {
+            "job_id": "44",
+            "job_name": "Resolder Komponen Motherboard",
+            "job_point": "2500",
+            "jenis_id": "2"
+        },
+        {
+            "job_id": "45",
+            "job_name": "Cloning System Windows",
+            "job_point": "1000",
+            "jenis_id": "3"
+        },
+        {
+            "job_id": "46",
+            "job_name": "Running Laptop",
+            "job_point": "200",
+            "jenis_id": "5"
+        },
+        {
+            "job_id": "47",
+            "job_name": "Running Komputer",
+            "job_point": "200",
+            "jenis_id": "5"
+        },
+        {
+            "job_id": "48",
+            "job_name": "Running Laptop",
+            "job_point": "200",
+            "jenis_id": "4"
+        },
+        {
+            "job_id": "49",
+            "job_name": "Running Komputer",
+            "job_point": "200",
+            "jenis_id": "4"
+        },
+        {
+            "job_id": "50",
+            "job_name": "Packing Paket",
+            "job_point": "200",
+            "jenis_id": "4"
+        },
+        {
+            "job_id": "52",
+            "job_name": "Replace Battrey",
+            "job_point": "1500",
+            "jenis_id": "1"
+        },
+        {
+            "job_id": "53",
+            "job_name": "Replace Power Supply(PSU)",
+            "job_point": "1000",
+            "jenis_id": "1"
+        },
+        {
+            "job_id": "54",
+            "job_name": "Unboxing Paket",
+            "job_point": "300",
+            "jenis_id": "4"
+        },
+        {
+            "job_id": "55",
+            "job_name": "Replace Heatsink PC",
+            "job_point": "700",
+            "jenis_id": "1"
+        },
+        {
+            "job_id": "56",
+            "job_name": "Replace Motherboard News",
+            "job_point": "1500",
+            "jenis_id": "1"
+        },
+        {
+            "job_id": "57",
+            "job_name": "Renovasi Geeko Komputer",
+            "job_point": "3000",
+            "jenis_id": "10"
+        },
+        {
+            "job_id": "58",
+            "job_name": "Replace LCD Screen",
+            "job_point": "1000",
+            "jenis_id": "1"
+        },
+        {
+            "job_id": "59",
+            "job_name": "Instalasi Kabel Listrik",
+            "job_point": "1000",
+            "jenis_id": "10"
+        },
+        {
+            "job_id": "60",
+            "job_name": "Replace VGA Komputer",
+            "job_point": "1500",
+            "jenis_id": "1"
+        },
+        {
+            "job_id": "61",
+            "job_name": "Repair Charger ",
+            "job_point": "2500",
+            "jenis_id": "2"
+        },
+        {
+            "job_id": "62",
+            "job_name": "Install System Ubuntu",
+            "job_point": "15000",
+            "jenis_id": "3"
+        },
+        {
+            "job_id": "63",
+            "job_name": "IG Story",
+            "job_point": "200",
+            "jenis_id": "11"
+        },
+        {
+            "job_id": "64",
+            "job_name": "Take Video",
+            "job_point": "200",
+            "jenis_id": "12"
+        },
+        {
+            "job_id": "65",
+            "job_name": "Editing Video",
+            "job_point": "200",
+            "jenis_id": "12"
+        },
+        {
+            "job_id": "66",
+            "job_name": "Komik",
+            "job_point": "1000",
+            "jenis_id": "13"
+        },
+        {
+            "job_id": "67",
+            "job_name": "Web Design",
+            "job_point": "1000",
+            "jenis_id": "13"
+        },
+        {
+            "job_id": "68",
+            "job_name": "Maskot",
+            "job_point": "1000",
+            "jenis_id": "13"
+        },
+        {
+            "job_id": "69",
+            "job_name": "Maskot",
+            "job_point": "1000",
+            "jenis_id": "13"
+        },
+        {
+            "job_id": "70",
+            "job_name": "Replace Fan Laptop",
+            "job_point": "700",
+            "jenis_id": "1"
+        },
+        {
+            "job_id": "71",
+            "job_name": "Footage Cinematic",
+            "job_point": "200",
+            "jenis_id": "14"
+        }
+    ],
+    "cs": [
+        {
+            "cs_id": "5",
+            "cs_name": "Iwan Rohadi",
+            "cabang_name": "4",
+            "nope": "089691769895"
+        },
+        {
+            "cs_id": "6",
+            "cs_name": "Yoga Seda",
+            "cabang_name": "4",
+            "nope": "083854989431"
+        },
+        {
+            "cs_id": "7",
+            "cs_name": "Abi Yazid",
+            "cabang_name": "11",
+            "nope": "083831389500"
+        },
+        {
+            "cs_id": "8",
+            "cs_name": "Dardiri Revi",
+            "cabang_name": "4",
+            "nope": "082231750344"
+        },
+        {
+            "cs_id": "9",
+            "cs_name": "Achmad Zaha",
+            "cabang_name": "5",
+            "nope": "082141726534"
+        },
+        {
+            "cs_id": "10",
+            "cs_name": "Fiyan Alfahmi",
+            "cabang_name": "5",
+            "nope": "085755861163"
+        },
+        {
+            "cs_id": "11",
+            "cs_name": "Sultan Ozawa",
+            "cabang_name": "6",
+            "nope": "081357012572"
+        },
+        {
+            "cs_id": "12",
+            "cs_name": "Qomarudin Geeko",
+            "cabang_name": "7",
+            "nope": "081234940124"
+        },
+        {
+            "cs_id": "13",
+            "cs_name": "M. Yazid",
+            "cabang_name": "6",
+            "nope": "085804552821"
+        },
+        {
+            "cs_id": "19",
+            "cs_name": "Adi Dwi Yantono",
+            "cabang_name": "4",
+            "nope": "-"
+        },
+        {
+            "cs_id": "20",
+            "cs_name": "Subhan Zuliananta",
+            "cabang_name": "4",
+            "nope": "083892360650"
+        },
+        {
+            "cs_id": "21",
+            "cs_name": "Hafiz Adinata",
+            "cabang_name": "4",
+            "nope": "-"
+        },
+        {
+            "cs_id": "22",
+            "cs_name": "Qiran Geeko",
+            "cabang_name": "11",
+            "nope": "082142944603"
+        },
+        {
+            "cs_id": "23",
+            "cs_name": "Abdurrahman (Bang Dur)",
+            "cabang_name": "11",
+            "nope": "08113131196"
+        },
+        {
+            "cs_id": "24",
+            "cs_name": "Gustavian Zamrud Arisandi",
+            "cabang_name": "12",
+            "nope": "082244330073"
+        }
+    ],
+    "teknisi": [
+        {
+            "teknisi_id": "4",
+            "teknisi_name": "Ahmad Syahrul",
+            "cabang_name": "4",
+            "nope": "087866043933",
+            "devisi": "Hardware"
+        },
+        {
+            "teknisi_id": "5",
+            "teknisi_name": "Heri Suprapto",
+            "cabang_name": "6",
+            "nope": "081515321173",
+            "devisi": "Hardware"
+        },
+        {
+            "teknisi_id": "6",
+            "teknisi_name": "Tamam Geeko",
+            "cabang_name": "5",
+            "nope": "08970854076",
+            "devisi": "Software\/Hardware"
+        },
+        {
+            "teknisi_id": "10",
+            "teknisi_name": "Ricky Geeko",
+            "cabang_name": "4",
+            "nope": "085336568549",
+            "devisi": "Hardware"
+        },
+        {
+            "teknisi_id": "12",
+            "teknisi_name": "Zidan Ahsan",
+            "cabang_name": "6",
+            "nope": "0881036872283",
+            "devisi": "Hardware"
+        },
+        {
+            "teknisi_id": "14",
+            "teknisi_name": "Rafael Indasa",
+            "cabang_name": "11",
+            "nope": "085141030716",
+            "devisi": "Hardware"
+        },
+        {
+            "teknisi_id": "16",
+            "teknisi_name": "M. Yazid",
+            "cabang_name": "6",
+            "nope": "085804552821",
+            "devisi": "Software"
+        },
+        {
+            "teknisi_id": "17",
+            "teknisi_name": "Abdur Rohman",
+            "cabang_name": "7",
+            "nope": "085330501445",
+            "devisi": "Software\/Hardware"
+        },
+        {
+            "teknisi_id": "20",
+            "teknisi_name": "Hafiz Adinata",
+            "cabang_name": "4",
+            "nope": "085892247762",
+            "devisi": "Software"
+        },
+        {
+            "teknisi_id": "21",
+            "teknisi_name": "Rizki Ananda",
+            "cabang_name": "7",
+            "nope": "085607749359",
+            "devisi": "Hardware"
+        },
+        {
+            "teknisi_id": "22",
+            "teknisi_name": "Yoshua Yoga",
+            "cabang_name": "4",
+            "nope": "088217349028",
+            "devisi": "Hardware"
+        },
+        {
+            "teknisi_id": "23",
+            "teknisi_name": "Adi Dwi Yantono",
+            "cabang_name": "4",
+            "nope": "-",
+            "devisi": "Owner"
+        },
+        {
+            "teknisi_id": "24",
+            "teknisi_name": "Qiran Geeko",
+            "cabang_name": "11",
+            "nope": "082142944603",
+            "devisi": "Hardware\/Software"
+        },
+        {
+            "teknisi_id": "25",
+            "teknisi_name": "Bambang Geeko",
+            "cabang_name": "4",
+            "nope": "089504508075",
+            "devisi": "Hardware"
+        },
+        {
+            "teknisi_id": "26",
+            "teknisi_name": "Rafly Kevin",
+            "cabang_name": "5",
+            "nope": "085708866721",
+            "devisi": "Hardware"
+        },
+        {
+            "teknisi_id": "27",
+            "teknisi_name": "Abdurraham(Bang Dur)",
+            "cabang_name": "11",
+            "nope": "08113131196",
+            "devisi": "Design"
+        },
+        {
+            "teknisi_id": "28",
+            "teknisi_name": "Achmad Mei Nur Ihsan",
+            "cabang_name": "12",
+            "nope": "085855435877",
+            "devisi": "Hardware"
+        }
+    ]
+}

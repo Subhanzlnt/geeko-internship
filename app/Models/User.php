@@ -17,6 +17,7 @@ class User extends Authenticatable
         'email',
         'phone',
         'role',
+        'school_id',
         'avatar',
         'password',
     ];
@@ -62,5 +63,10 @@ class User extends Authenticatable
     public function logbooks(): HasMany
     {
         return $this->hasMany(Logbook::class);
+    }
+
+    public function school()
+    {
+        return $this->belongsTo(School::class);
     }
 }

@@ -70,6 +70,15 @@
                             <i class="bi bi-speedometer2 me-1"></i> Dashboard
                         </a>
                     </li>
+
+                    @if(auth()->user()->isIntern())
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('profile.*') ? 'active' : '' }}" href="{{ route('profile.edit') }}">
+                                <i class="bi bi-person-circle me-1"></i> Profil Saya
+                            </a>
+                        </li>
+                    @endif
+
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('presences.*') ? 'active' : '' }}" href="{{ route('presences.index') }}">
                             <i class="bi bi-calendar-check me-1"></i> Absensi
@@ -83,10 +92,52 @@
 
                     @if(auth()->user()->isAdmin() || auth()->user()->isMentor())
                         <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('mentor.monitoring') ? 'active' : '' }}" href="{{ route('mentor.monitoring') }}">
+                                <i class="bi bi-shield-check me-1"></i> Monitoring
+                            </a>
+                        </li>
+                        <li class="nav-item">
                             <a class="nav-link {{ request()->routeIs('interns.*') ? 'active' : '' }}" href="{{ route('interns.index') }}">
                                 <i class="bi bi-people me-1"></i> Data Siswa
                             </a>
                         </li>
+                    @endif
+
+                    @if(auth()->user()->isAdmin())
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle {{ request()->is('admin/schools*', 'admin/cabang*', 'admin/customer-services*', 'admin/technicians*', 'admin/mentors*') ? 'active' : '' }}" href="#" role="button" data-bs-toggle="dropdown">
+                                <i class="bi bi-database me-1"></i> Data Master
+                            </a>
+                            <ul class="dropdown-menu shadow-sm border-0 rounded-3">
+                                <li>
+                                    <a class="dropdown-item py-2 {{ request()->is('admin/schools*') ? 'active fw-semibold' : '' }}" href="{{ route('admin.schools.index') }}">
+                                        <i class="bi bi-building me-2 text-primary"></i> Asal Sekolah / Kampus
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item py-2 {{ request()->is('admin/mentors*') ? 'active fw-semibold' : '' }}" href="{{ route('admin.mentors.index') }}">
+                                        <i class="bi bi-mortarboard me-2 text-primary"></i> Guru / Pembimbing
+                                    </a>
+                                </li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <a class="dropdown-item py-2 {{ request()->is('admin/cabang*') ? 'active fw-semibold' : '' }}" href="{{ route('admin.buildings.index') }}">
+                                        <i class="bi bi-geo-alt me-2 text-primary"></i> Tempat Magang (Cabang)
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item py-2 {{ request()->is('admin/customer-services*') ? 'active fw-semibold' : '' }}" href="{{ route('admin.customer-services.index') }}">
+                                        <i class="bi bi-headset me-2 text-primary"></i> Customer Service Cabang
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item py-2 {{ request()->is('admin/technicians*') ? 'active fw-semibold' : '' }}" href="{{ route('admin.technicians.index') }}">
+                                        <i class="bi bi-wrench me-2 text-primary"></i> Teknisi Cabang
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
                         <li class="nav-item">
                             <a class="nav-link {{ request()->routeIs('admin.recruitments.*') ? 'active' : '' }}" href="{{ route('admin.recruitments.index') }}">
                                 <i class="bi bi-inbox me-1"></i> Pendaftar Magang
@@ -96,12 +147,12 @@
                 </ul>
 
                 <div class="d-flex align-items-center gap-3">
-                    <div class="text-end d-none d-md-block">
+                    <a href="{{ route('profile.edit') }}" class="text-decoration-none text-end d-none d-md-block">
                         <div class="fw-semibold text-dark">{{ auth()->user()->name }}</div>
                         <span class="badge bg-primary-subtle text-primary border border-primary-subtle badge-role">
                             {{ auth()->user()->role }}
                         </span>
-                    </div>
+                    </a>
                     <form action="{{ route('logout') }}" method="POST">
                         @csrf
                         <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill px-3">
@@ -145,7 +196,7 @@
     <!-- Footer -->
     <footer class="text-center py-4 text-muted small border-top bg-white mt-5">
         <div class="container">
-            &copy; {{ date('Y') }} PT Geeko Komputer Indonesia. Sistem Informasi Absensi & Logbook Magang.
+            &copy; {{ date('Y') }} PT Geeko Komputer Indonesia &bull; Developed by <span class="fw-semibold text-dark">Mochammad Subhan Zuliananta</span> &mdash; Bachelor of Information Systems, State University of Surabaya
         </div>
     </footer>
 

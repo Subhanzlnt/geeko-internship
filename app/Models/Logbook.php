@@ -14,13 +14,18 @@ class Logbook extends Model
         'user_id',
         'log_date',
         'work_type',
+        'job_category',
+        'job_detail',
+        'job_point',
+        'repair_code',
         'customer_name',
+        'cs_name',
         'technician_name',
         'description',
+        'damage_description',
         'photo',
         'signature_intern',
         'signature_mentor',
-        'status',
         'mentor_feedback',
     ];
 
@@ -31,25 +36,5 @@ class Logbook extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
-    }
-
-    public function getStatusLabelAttribute(): string
-    {
-        return match ($this->status) {
-            'submitted' => 'Menunggu Review',
-            'approved' => 'Disetujui',
-            'rejected' => 'Perlu Revisi',
-            default => 'Draft',
-        };
-    }
-
-    public function getStatusBadgeClassAttribute(): string
-    {
-        return match ($this->status) {
-            'submitted' => 'badge bg-warning text-dark',
-            'approved' => 'badge bg-success',
-            'rejected' => 'badge bg-danger',
-            default => 'badge bg-secondary',
-        };
     }
 }

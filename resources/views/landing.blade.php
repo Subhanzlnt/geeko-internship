@@ -7,7 +7,7 @@
 
     <!-- Meta Tags -->
     <meta name="description" content="{{ $site->site_description }}">
-    <meta name="author" content="Schiene Tren">
+    <meta name="author" content="Geeko Komputer">
 
     <!-- CSS Font & Icons -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.9.0/css/all.min.css" rel="stylesheet"/>
@@ -94,8 +94,45 @@
             position: relative;
             background: linear-gradient(-45deg, #005CAA 0%, #002244 100%);
             padding-top: 140px;
-            padding-bottom: 120px;
+            padding-bottom: 140px;
             overflow: hidden;
+        }
+        /* Disable old background on d-table-cell to prevent floating/misaligned cloud */
+        .d-table-cell.c {
+            background: none !important;
+            padding-bottom: 0 !important;
+        }
+        /* Presisi gambar awan pas menempel di bagian bawah seperti web lama */
+        .cloud-bottom {
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 140px;
+            background: url("{{ asset('landing/images/cloud.png') }}") repeat-x bottom center;
+            background-size: 1921px 140px;
+            z-index: 3;
+            pointer-events: none;
+        }
+        @media (max-width: 991px) {
+            .main-banner {
+                padding-top: 110px;
+                padding-bottom: 90px;
+            }
+            .cloud-bottom {
+                height: 90px;
+                background-size: auto 90px;
+            }
+        }
+        @media (max-width: 575px) {
+            .main-banner {
+                padding-top: 90px;
+                padding-bottom: 70px;
+            }
+            .cloud-bottom {
+                height: 70px;
+                background-size: auto 70px;
+            }
         }
         .startp-nav {
             background: #ffffff;
@@ -200,8 +237,8 @@
                                 </p>
 
                                 <div>
-                                    <a href="https://schienetren.tech" target="_blank" class="text-white-50" style="font-size: 13px;">
-                                        <i aria-hidden="true" class="fa fa-check-circle text-success"></i> Powered by Schiene Tren
+                                    <a href="" target="_blank" class="text-white-50" style="font-size: 13px;">
+                                        <i aria-hidden="true" class="fa fa-check-circle text-success"></i> Powered by Geeko Komputer
                                     </a>
                                 </div>
                             </div>
@@ -213,6 +250,9 @@
                 </div>
             </div>
         </div>
+        <!-- Presisi Gambar Awan di Bawah Banner -->
+        <div class="cloud-bottom"></div>
+
         <!-- Decorative Floating Shapes -->
         <div class="shape1"><img src="{{ asset('landing/images/shape1.png') }}" alt="shape"></div>
         <div class="shape2 rotateme"><img src="{{ asset('landing/images/shape2.svg') }}" alt="shape"></div>
@@ -225,7 +265,7 @@
     </div>
 
     <!-- PANEL (DATA SISWA & ALUMNI MAGANG) -->
-    <section class="boxes-area ptb-50" id="panel">
+    <section class="boxes-area ptb-50" id="panel" style="background: #ffffff;">
         <div class="container">
             <div class="section-title">
                 <h1><i aria-hidden="true" class="fa fa-star text-warning"></i> {{ $site->site_name }}</h1>
@@ -388,7 +428,7 @@
                 </div>
                 <div class="col-lg-12 col-md-12">
                     <div class="copyright-area text-center pt-4 border-top">
-                        Copyright © {{ date('Y') }} <a class="text-white font-weight-bold" href="{{ url('/') }}"> Internship Geeko</a> by <a class="text-white font-weight-bold" href="https://schienetren.tech" target="_blank">Schiene Tren</a>.
+                        &copy; {{ date('Y') }} <a class="text-white font-weight-bold" href="https://app.geekokomputer.net/" target="_blank">PT Geeko Komputer Indonesia</a> &bull; Developed by <span class="text-white font-weight-bold">Mochammad Subhan Zuliananta</span> &mdash; Bachelor of Information Systems, State University of Surabaya
                     </div>
                 </div>
             </div>

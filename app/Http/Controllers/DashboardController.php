@@ -19,11 +19,15 @@ class DashboardController extends Controller
         $user = Auth::user();
         $today = Carbon::today()->toDateString();
 
-        if ($user->isAdmin() || $user->isMentor()) {
+        if ($user->isMentor()) {
+            return redirect()->route('mentor.monitoring');
+        }
+
+        if ($user->isAdmin()) {
             $totalInterns = User::where('role', 'intern')->count();
             $presencesToday = Presence::where('presence_date', $today)->count();
             $lateToday = Presence::where('presence_date', $today)->whereIn('status', ['late', 'very_late'])->count();
-            $pendingLogbooks = Logbook::where('status', 'submitted')->count();
+            $totalLogbooks = Logbook::count();
             $pendingRecruitments = Recruitment::where('status', 'pending')->count();
 
             $recentPresences = Presence::with(['user.internProfile.school'])
@@ -36,7 +40,7 @@ class DashboardController extends Controller
                 'totalInterns',
                 'presencesToday',
                 'lateToday',
-                'pendingLogbooks',
+                'totalLogbooks',
                 'pendingRecruitments',
                 'recentPresences'
             ));
@@ -58,10 +62,13 @@ class DashboardController extends Controller
             ->take(5)
             ->get();
 
+        $totalPoints = (int) Logbook::where('user_id', $user->id)->sum('job_point');
+
         return view('dashboard.intern', compact(
             'presenceToday',
             'recentPresences',
-            'recentLogbooks'
+            'recentLogbooks',
+            'totalPoints'
         ));
     }
 }

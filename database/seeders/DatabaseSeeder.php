@@ -88,5 +88,8 @@ class DatabaseSeeder extends Seeder
             'shift_id' => $shift->id,
             'status' => 'active',
         ]);
+
+        // 8. Seed Geeko Master Data (Categories, Jobdesks, CS, Technicians)
+        $this->call(GeekoMasterDataSeeder::class);
     }
 }

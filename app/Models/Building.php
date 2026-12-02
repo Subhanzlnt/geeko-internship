@@ -11,8 +11,10 @@ class Building extends Model
     use HasFactory;
 
     protected $fillable = [
+        'code',
         'name',
         'address',
+        'phone',
         'latitude',
         'longitude',
         'radius_meters',
@@ -27,6 +29,16 @@ class Building extends Model
     public function internProfiles(): HasMany
     {
         return $this->hasMany(InternProfile::class);
+    }
+
+    public function customerServices(): HasMany
+    {
+        return $this->hasMany(CustomerService::class, 'branch_id');
+    }
+
+    public function technicians(): HasMany
+    {
+        return $this->hasMany(Technician::class, 'branch_id');
     }
 
     /**

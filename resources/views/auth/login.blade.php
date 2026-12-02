@@ -91,10 +91,18 @@
                     </form>
 
                     <div class="text-center border-top pt-3 mt-2">
-                        <span class="text-muted small">Belum terdaftar magang?</span>
-                        <a href="{{ route('recruitments.create') }}" class="text-decoration-none fw-semibold small text-primary d-block mt-1">
-                            <i class="bi bi-person-plus me-1"></i> Daftar Magang Online
-                        </a>
+                        <div class="mb-2">
+                            <span class="text-muted small">Belum punya akun siswa?</span>
+                            <a href="{{ route('register') }}" class="text-decoration-none fw-semibold small text-primary d-block mt-1">
+                                <i class="bi bi-person-plus-fill me-1"></i> Buat Akun Siswa Magang
+                            </a>
+                        </div>
+                        <div class="pt-2 border-top">
+                            <span class="text-muted small">Ingin mengajukan magang baru?</span>
+                            <a href="{{ route('recruitments.create') }}" class="text-decoration-none small text-secondary d-block mt-1">
+                                <i class="bi bi-file-earmark-text me-1"></i> Form Pengajuan Magang (Proposal)
+                            </a>
+                        </div>
                     </div>
                 </div>
 

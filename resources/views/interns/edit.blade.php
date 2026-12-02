@@ -55,47 +55,56 @@
                 <h6 class="fw-bold text-primary mb-3">2. Biodata & Asal Sekolah</h6>
                 <div class="row g-3 mb-4">
                     <div class="col-md-6">
-                        <label class="form-label small fw-semibold text-secondary">Asal Sekolah <span class="text-danger">*</span></label>
-                        <select name="school_id" class="form-select" required>
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <label class="form-label small fw-semibold text-secondary mb-0">Asal Sekolah / Kampus</label>
+                            <a href="{{ route('admin.schools.create') }}" target="_blank" class="small text-decoration-none text-primary">
+                                <i class="bi bi-plus-circle me-1"></i> Tambah Baru
+                            </a>
+                        </div>
+                        <select name="school_id" class="form-select">
+                            <option value="">-- Belum Memilih Sekolah / Kampus --</option>
                             @foreach($schools as $school)
                                 <option value="{{ $school->id }}" {{ old('school_id', $intern->internProfile?->school_id) == $school->id ? 'selected' : '' }}>
-                                    {{ $school->name }}
+                                    {{ $school->name }} @if($school->type) ({{ $school->type }}) @endif
                                 </option>
                             @endforeach
                         </select>
                     </div>
                     <div class="col-md-6">
-                        <label class="form-label small fw-semibold text-secondary">Kelas / Jurusan <span class="text-danger">*</span></label>
-                        <input type="text" name="class_name" class="form-control" value="{{ old('class_name', $intern->internProfile?->class_name) }}" required>
+                        <label class="form-label small fw-semibold text-secondary">Kelas / Jurusan</label>
+                        <input type="text" name="class_name" class="form-control" value="{{ old('class_name', $intern->internProfile?->class_name) }}" placeholder="Misal: XII RPL 1">
                     </div>
                     <div class="col-md-6">
-                        <label class="form-label small fw-semibold text-secondary">Tempat Lahir <span class="text-danger">*</span></label>
-                        <input type="text" name="birth_place" class="form-control" value="{{ old('birth_place', $intern->internProfile?->birth_place) }}" required>
+                        <label class="form-label small fw-semibold text-secondary">Tempat Lahir</label>
+                        <input type="text" name="birth_place" class="form-control" value="{{ old('birth_place', $intern->internProfile?->birth_place) }}" placeholder="Surabaya">
                     </div>
                     <div class="col-md-6">
-                        <label class="form-label small fw-semibold text-secondary">Tanggal Lahir <span class="text-danger">*</span></label>
-                        <input type="date" name="birth_date" class="form-control" value="{{ old('birth_date', $intern->internProfile?->birth_date?->format('Y-m-d')) }}" required>
+                        <label class="form-label small fw-semibold text-secondary">Tanggal Lahir</label>
+                        <input type="date" name="birth_date" class="form-control" value="{{ old('birth_date', $intern->internProfile?->birth_date?->format('Y-m-d')) }}">
                     </div>
                 </div>
 
-                <h6 class="fw-bold text-primary mb-3">3. Penempatan & Status</h6>
+                <h6 class="fw-bold text-primary mb-3"><i class="bi bi-geo-alt-fill me-1"></i> 3. Penempatan Cabang Geeko & Shift Kerja</h6>
                 <div class="row g-3 mb-4">
                     <div class="col-md-4">
-                        <label class="form-label small fw-semibold text-secondary">Lokasi Gedung <span class="text-danger">*</span></label>
-                        <select name="building_id" class="form-select" required>
+                        <label class="form-label small fw-semibold text-secondary">Tempat Magang (Cabang Geeko)</label>
+                        <select name="building_id" class="form-select">
+                            <option value="">-- Belum Ditempatkan --</option>
                             @foreach($buildings as $building)
                                 <option value="{{ $building->id }}" {{ old('building_id', $intern->internProfile?->building_id) == $building->id ? 'selected' : '' }}>
                                     {{ $building->name }}
                                 </option>
                             @endforeach
                         </select>
+                        <div class="form-text small text-muted">CS & Teknisi logbook akan otomatis mengikuti cabang ini.</div>
                     </div>
                     <div class="col-md-4">
-                        <label class="form-label small fw-semibold text-secondary">Shift Jam Kerja <span class="text-danger">*</span></label>
-                        <select name="shift_id" class="form-select" required>
+                        <label class="form-label small fw-semibold text-secondary">Shift Jam Kerja</label>
+                        <select name="shift_id" class="form-select">
+                            <option value="">-- Belum Ditentukan --</option>
                             @foreach($shifts as $shift)
                                 <option value="{{ $shift->id }}" {{ old('shift_id', $intern->internProfile?->shift_id) == $shift->id ? 'selected' : '' }}>
-                                    {{ $shift->name }} ({{ $shift->time_in }} - {{ $shift->time_out }})
+                                    {{ $shift->name }} ({{ substr($shift->time_in, 0, 5) }} - {{ substr($shift->time_out, 0, 5) }})
                                 </option>
                             @endforeach
                         </select>

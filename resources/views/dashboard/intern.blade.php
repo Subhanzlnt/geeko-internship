@@ -3,6 +3,23 @@
 @section('title', 'Dashboard Siswa Magang')
 
 @section('content')
+@if(!auth()->user()->internProfile?->building_id)
+    <div class="alert alert-warning border-0 rounded-4 shadow-sm mb-4 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 p-3">
+        <div class="d-flex align-items-center gap-3">
+            <div class="bg-warning text-dark p-2 rounded-circle">
+                <i class="bi bi-hourglass-split fs-4"></i>
+            </div>
+            <div>
+                <div class="fw-bold text-dark">Penempatan Cabang Magang: Menunggu Penempatan oleh Admin</div>
+                <div class="small text-secondary">Administrator Geeko akan menentukan cabang penempatan dan shift kerja Anda. Silakan lengkapi profil Anda jika belum lengkap.</div>
+            </div>
+        </div>
+        <a href="{{ route('profile.edit') }}" class="btn btn-warning btn-sm rounded-pill px-3 fw-semibold text-nowrap">
+            <i class="bi bi-person-fill-gear me-1"></i> Cek Profil Pribadi
+        </a>
+    </div>
+@endif
+
 <div class="row g-4 mb-4">
     <!-- Profile & Shift Card -->
     <div class="col-md-5">
@@ -34,6 +51,12 @@
                     <span class="text-muted">Jam Kerja Shift:</span>
                     <span class="fw-semibold text-dark">
                         {{ auth()->user()->internProfile?->shift ? auth()->user()->internProfile->shift->time_in . ' - ' . auth()->user()->internProfile->shift->time_out : '-' }}
+                    </span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center py-1 mt-1 pt-2 border-top small">
+                    <span class="text-muted">Total Poin Siswa:</span>
+                    <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1 fw-semibold">
+                        <i class="bi bi-star-fill me-1"></i> {{ number_format($totalPoints ?? 0, 0, ',', '.') }} Poin
                     </span>
                 </div>
             </div>
@@ -137,7 +160,9 @@
                     <div class="p-3 bg-light rounded-3 mb-2">
                         <div class="d-flex justify-content-between align-items-center mb-1">
                             <span class="fw-semibold text-dark">{{ $log->work_type }}</span>
-                            <span class="{{ $log->status_badge_class }}">{{ $log->status_label }}</span>
+                            @if($log->job_point > 0)
+                                <span class="badge bg-success-subtle text-success border border-success-subtle">+{{ $log->job_point }} Poin</span>
+                            @endif
                         </div>
                         <p class="text-muted small mb-1">{{ Str::limit($log->description, 80) }}</p>
                         <small class="text-secondary"><i class="bi bi-calendar3 me-1"></i> {{ $log->log_date->translatedFormat('d F Y') }}</small>

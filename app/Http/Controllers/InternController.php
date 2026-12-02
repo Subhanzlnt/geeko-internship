@@ -15,7 +15,19 @@ class InternController extends Controller
 {
     public function index(Request $request)
     {
+        $authUser = auth()->user();
         $query = User::where('role', 'intern')->with(['internProfile.school', 'internProfile.building', 'internProfile.shift']);
+
+        // Mentor hanya menampilkan peserta magang sesuai asal sekolah / universitasnya
+        if ($authUser->isMentor()) {
+            if ($authUser->school_id) {
+                $query->whereHas('internProfile', function ($q) use ($authUser) {
+                    $q->where('school_id', $authUser->school_id);
+                });
+            } else {
+                $query->whereRaw('1 = 0');
+            }
+        }
 
         if ($request->filled('search')) {
             $search = $request->search;
@@ -26,8 +38,9 @@ class InternController extends Controller
         }
 
         $interns = $query->latest()->paginate(15)->withQueryString();
+        $mentorSchool = $authUser->isMentor() ? $authUser->school : null;
 
-        return view('interns.index', compact('interns'));
+        return view('interns.index', compact('interns', 'mentorSchool'));
     }
 
     public function create()
@@ -85,11 +98,21 @@ class InternController extends Controller
 
     public function show(User $intern)
     {
-        $intern->load(['internProfile.school', 'internProfile.building', 'internProfile.shift', 'presences' => function ($q) {
-            $q->latest('presence_date')->take(30);
-        }, 'logbooks' => function ($q) {
-            $q->latest('log_date')->take(10);
-        }]);
+        if (!$intern->isIntern()) {
+            abort(404);
+        }
+
+        $authUser = auth()->user();
+        if ($authUser->isMentor()) {
+            $internSchoolId = $intern->internProfile?->school_id;
+            if (!$authUser->school_id || (int) $internSchoolId !== (int) $authUser->school_id) {
+                abort(403, 'Anda hanya dapat memantau siswa dari instansi asal Anda.');
+            }
+        }
+
+        $intern->load(['internProfile.school', 'internProfile.building', 'internProfile.shift']);
+        $intern->setRelation('presences', $intern->presences()->latest('presence_date')->take(30)->get());
+        $intern->setRelation('logbooks', $intern->logbooks()->latest('log_date')->take(10)->get());
 
         return view('interns.show', compact('intern'));
     }
@@ -109,14 +132,14 @@ class InternController extends Controller
         $request->validate([
             'name' => ['required', 'string', 'max:150'],
             'email' => ['required', 'email', 'unique:users,email,' . $intern->id],
-            'phone' => ['required', 'string', 'max:20'],
+            'phone' => ['nullable', 'string', 'max:25'],
             'password' => ['nullable', 'string', 'min:6'],
-            'school_id' => ['required', 'exists:schools,id'],
-            'class_name' => ['required', 'string', 'max:50'],
-            'birth_place' => ['required', 'string', 'max:60'],
-            'birth_date' => ['required', 'date'],
-            'building_id' => ['required', 'exists:buildings,id'],
-            'shift_id' => ['required', 'exists:shifts,id'],
+            'school_id' => ['nullable', 'exists:schools,id'],
+            'class_name' => ['nullable', 'string', 'max:50'],
+            'birth_place' => ['nullable', 'string', 'max:60'],
+            'birth_date' => ['nullable', 'date'],
+            'building_id' => ['nullable', 'exists:buildings,id'],
+            'shift_id' => ['nullable', 'exists:shifts,id'],
             'status' => ['required', 'in:active,alumni,inactive'],
         ]);
 
@@ -132,15 +155,18 @@ class InternController extends Controller
 
         $intern->update($internData);
 
-        $intern->internProfile()->update([
-            'school_id' => $request->school_id,
-            'class_name' => $request->class_name,
-            'birth_place' => $request->birth_place,
-            'birth_date' => $request->birth_date,
-            'building_id' => $request->building_id,
-            'shift_id' => $request->shift_id,
-            'status' => $request->status,
-        ]);
+        $profile = $intern->internProfile ?: new InternProfile(['user_id' => $intern->id]);
+        if (!$profile->intern_code) {
+            $profile->intern_code = 'GKO-' . date('Y') . '-' . str_pad($intern->id, 4, '0', STR_PAD_LEFT);
+        }
+        $profile->school_id = $request->school_id;
+        $profile->class_name = $request->class_name;
+        $profile->birth_place = $request->birth_place;
+        $profile->birth_date = $request->birth_date;
+        $profile->building_id = $request->building_id;
+        $profile->shift_id = $request->shift_id;
+        $profile->status = $request->status;
+        $profile->save();
 
         return redirect()->route('interns.index')
             ->with('success', 'Data siswa magang (' . $intern->name . ') berhasil diperbarui.');

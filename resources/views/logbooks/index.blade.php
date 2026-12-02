@@ -18,21 +18,12 @@
         @endif
     </div>
 
-    <!-- Filter Status -->
+    <!-- Filter Tanggal -->
     @if(auth()->user()->isAdmin() || auth()->user()->isMentor())
         <form method="GET" action="{{ route('logbooks.index') }}" class="row g-2 mb-4 bg-light p-3 rounded-3">
             <div class="col-md-4">
                 <label class="form-label small text-secondary">Tanggal Aktivitas</label>
                 <input type="date" name="date" class="form-control form-control-sm" value="{{ request('date') }}">
-            </div>
-            <div class="col-md-4">
-                <label class="form-label small text-secondary">Status Verifikasi</label>
-                <select name="status" class="form-select form-select-sm">
-                    <option value="">Semua Status</option>
-                    <option value="submitted" {{ request('status') == 'submitted' ? 'selected' : '' }}>Menunggu Review</option>
-                    <option value="approved" {{ request('status') == 'approved' ? 'selected' : '' }}>Disetujui</option>
-                    <option value="rejected" {{ request('status') == 'rejected' ? 'selected' : '' }}>Perlu Revisi</option>
-                </select>
             </div>
             <div class="col-md-4 d-flex align-items-end gap-2">
                 <button type="submit" class="btn btn-primary btn-sm rounded-pill px-3">
@@ -53,10 +44,10 @@
                     @if(auth()->user()->isAdmin() || auth()->user()->isMentor())
                         <th>Siswa Magang</th>
                     @endif
-                    <th>Jenis Pekerjaan</th>
-                    <th>Deskripsi Ringkas</th>
+                    <th>Kode Reparasi</th>
+                    <th>Pengerjaan / Job Desk</th>
+                    <th>Kerusakan</th>
                     <th>Dokumentasi</th>
-                    <th>Status</th>
                     <th class="text-end pe-3">Aksi</th>
                 </tr>
             </thead>
@@ -72,9 +63,24 @@
                             </td>
                         @endif
                         <td>
-                            <span class="badge bg-light text-dark border">{{ $log->work_type }}</span>
+                            @if($log->repair_code || $log->customer_name)
+                                <span class="badge bg-light text-primary border font-monospace">{{ $log->repair_code ?: $log->customer_name }}</span>
+                            @else
+                                <span class="text-muted small">-</span>
+                            @endif
                         </td>
-                        <td>{{ Str::limit($log->description, 60) }}</td>
+                        <td>
+                            <div class="fw-semibold text-dark small">{{ $log->job_detail ?: $log->work_type }}</div>
+                            @if($log->job_category)
+                                <div class="text-muted small d-flex align-items-center gap-1 mt-1">
+                                    <span class="badge bg-secondary-subtle text-secondary py-0 px-2">{{ $log->job_category }}</span>
+                                    @if($log->job_point > 0)
+                                        <span class="badge bg-success-subtle text-success py-0 px-2">+{{ $log->job_point }} Poin</span>
+                                    @endif
+                                </div>
+                            @endif
+                        </td>
+                        <td>{{ Str::limit($log->damage_description ?: $log->description, 50) }}</td>
                         <td>
                             @if($log->photo)
                                 <a href="{{ asset('storage/' . $log->photo) }}" target="_blank">
@@ -84,13 +90,21 @@
                                 <span class="text-muted small">-</span>
                             @endif
                         </td>
-                        <td>
-                            <span class="{{ $log->status_badge_class }}">{{ $log->status_label }}</span>
-                        </td>
                         <td class="text-end pe-3">
-                            <a href="{{ route('logbooks.show', $log->id) }}" class="btn btn-sm btn-outline-primary rounded-pill px-3">
-                                <i class="bi bi-eye me-1"></i> Detail
-                            </a>
+                            <div class="d-inline-flex gap-1 align-items-center">
+                                <a href="{{ route('logbooks.show', $log->id) }}" class="btn btn-sm btn-outline-primary rounded-pill px-3">
+                                    <i class="bi bi-eye me-1"></i> Detail
+                                </a>
+                                @if(auth()->user()->isAdmin())
+                                    <form action="{{ route('logbooks.destroy', $log->id) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus logbook ini?');">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-sm btn-outline-danger rounded-circle" title="Hapus Logbook">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </form>
+                                @endif
+                            </div>
                         </td>
                     </tr>
                 @empty

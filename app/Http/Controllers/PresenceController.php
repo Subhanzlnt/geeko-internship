@@ -20,6 +20,15 @@ class PresenceController extends Controller
         if ($user->isIntern()) {
             $query->where('user_id', $user->id);
         } else {
+            if ($user->isMentor()) {
+                if ($user->school_id) {
+                    $query->whereHas('user.internProfile', function ($q) use ($user) {
+                        $q->where('school_id', $user->school_id);
+                    });
+                } else {
+                    $query->whereRaw('1 = 0');
+                }
+            }
             if ($request->filled('date')) {
                 $query->where('presence_date', $request->date);
             }

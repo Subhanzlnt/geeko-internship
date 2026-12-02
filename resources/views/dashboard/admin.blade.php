@@ -62,21 +62,21 @@
         </div>
     </div>
 
-    <!-- Stat 4: Pending Logbooks -->
+    <!-- Stat 4: Total Logbooks -->
     <div class="col-md-3">
         <div class="card p-3 border-0 bg-white">
             <div class="d-flex align-items-center justify-content-between">
                 <div>
-                    <span class="text-muted small fw-medium">Logbook Butuh Review</span>
-                    <h3 class="fw-bold text-danger mt-1 mb-0">{{ $pendingLogbooks }}</h3>
+                    <span class="text-muted small fw-medium">Total Logbook Siswa</span>
+                    <h3 class="fw-bold text-info mt-1 mb-0">{{ $totalLogbooks }}</h3>
                 </div>
-                <div class="bg-danger-subtle text-danger p-3 rounded-circle">
+                <div class="bg-info-subtle text-info p-3 rounded-circle">
                     <i class="bi bi-journal-text fs-4"></i>
                 </div>
             </div>
             <div class="mt-3 pt-2 border-top">
-                <a href="{{ route('logbooks.index', ['status' => 'submitted']) }}" class="small text-danger text-decoration-none fw-medium">
-                    Verifikasi sekarang <i class="bi bi-arrow-right"></i>
+                <a href="{{ route('logbooks.index') }}" class="small text-info text-decoration-none fw-medium">
+                    Lihat semua logbook <i class="bi bi-arrow-right"></i>
                 </a>
             </div>
         </div>

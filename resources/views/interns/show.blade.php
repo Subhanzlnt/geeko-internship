@@ -52,9 +52,11 @@
             </div>
 
             <div class="mt-4 d-grid gap-2">
-                <a href="{{ route('interns.edit', $intern->id) }}" class="btn btn-outline-warning btn-sm rounded-pill">
-                    <i class="bi bi-pencil me-1"></i> Edit Data Siswa
-                </a>
+                @if(auth()->user()->isAdmin())
+                    <a href="{{ route('interns.edit', $intern->id) }}" class="btn btn-outline-warning btn-sm rounded-pill">
+                        <i class="bi bi-pencil me-1"></i> Edit Data Siswa
+                    </a>
+                @endif
                 <a href="{{ route('interns.index') }}" class="btn btn-outline-secondary btn-sm rounded-pill">
                     Kembali ke Daftar
                 </a>
@@ -117,7 +119,9 @@
                     <div class="p-3 bg-light rounded-3 mb-2">
                         <div class="d-flex justify-content-between align-items-center mb-1">
                             <span class="fw-semibold text-dark">{{ $log->work_type }}</span>
-                            <span class="{{ $log->status_badge_class }}">{{ $log->status_label }}</span>
+                            @if($log->job_point > 0)
+                                <span class="badge bg-success-subtle text-success border border-success-subtle">+{{ $log->job_point }} Poin</span>
+                            @endif
                         </div>
                         <p class="text-muted small mb-1">{{ Str::limit($log->description, 100) }}</p>
                         <small class="text-secondary"><i class="bi bi-calendar3 me-1"></i> {{ $log->log_date->translatedFormat('d F Y') }}</small>

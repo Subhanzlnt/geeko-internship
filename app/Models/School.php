@@ -12,12 +12,19 @@ class School extends Model
 
     protected $fillable = [
         'name',
+        'type',
         'address',
         'phone',
+        'email',
     ];
 
     public function internProfiles(): HasMany
     {
         return $this->hasMany(InternProfile::class);
+    }
+
+    public function mentors(): HasMany
+    {
+        return $this->hasMany(User::class, 'school_id')->where('role', 'mentor');
     }
 }

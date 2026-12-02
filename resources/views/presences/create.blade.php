@@ -49,12 +49,7 @@
                 <input type="hidden" name="latitude" id="input-latitude">
                 <input type="hidden" name="longitude" id="input-longitude">
 
-                @if(!($presenceToday && !$presenceToday->time_out))
-                    <div class="mb-3">
-                        <label class="form-label small fw-semibold text-secondary">Catatan (Opsional)</label>
-                        <input type="text" name="notes" class="form-control form-control-sm" placeholder="Misal: Hadir tepat waktu / piket laboratorium">
-                    </div>
-                @endif
+              
 
                 <div class="d-grid gap-2">
                     <button type="button" id="btn-capture" class="btn btn-primary py-2 fw-semibold rounded-pill shadow-sm" disabled>
